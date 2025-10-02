@@ -7,6 +7,7 @@ import lombok.Setter;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import org.hibernate.validator.constraints.Length;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Entity
@@ -29,7 +30,7 @@ public class Product {
     @DecimalMax(value = "999999.99", message = "Price cannot exceed $999,999.99")
     @Digits(integer = 6, fraction = 2, message = "Price must have at most 6 digits before decimal and 2 after")
     @Column(nullable = false, precision = 8, scale = 2)
-    private Double price;
+    private BigDecimal price;
 
     @ManyToMany(mappedBy = "products")
     @JsonBackReference

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import jakarta.validation.Valid;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,7 +31,7 @@ public class ProductService {
 
         // Validate price
         if (product.getPrice() != null) {
-            Double validatedPrice = securityUtil.validatePrice(product.getPrice());
+            BigDecimal validatedPrice = securityUtil.validatePrice(product.getPrice());
             product.setPrice(validatedPrice);
         }
 
@@ -68,7 +69,7 @@ public class ProductService {
         }
 
         if (productUpdate.getPrice() != null) {
-            Double validatedPrice = securityUtil.validatePrice(productUpdate.getPrice());
+            BigDecimal validatedPrice = securityUtil.validatePrice(productUpdate.getPrice());
             existingProduct.setPrice(validatedPrice);
         }
 

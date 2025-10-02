@@ -11,6 +11,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -83,7 +84,7 @@ public class OrderController {
     @GetMapping("/{id}/total")
     public ResponseEntity<?> calculateOrderTotal(@PathVariable @Min(value = 1, message = "ID must be positive") Long id) {
         try {
-            Double total = orderService.calculateOrderTotal(id);
+            BigDecimal total = orderService.calculateOrderTotal(id);
             return ResponseEntity.ok(new OrderTotalResponse(id, total));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(new ErrorResponse("Validation Error", e.getMessage()));
@@ -163,9 +164,9 @@ public class OrderController {
     // Response DTOs
     public static class OrderTotalResponse {
         private Long orderId;
-        private Double total;
+        private BigDecimal total;
 
-        public OrderTotalResponse(Long orderId, Double total) {
+        public OrderTotalResponse(Long orderId, BigDecimal total) {
             this.orderId = orderId;
             this.total = total;
         }
@@ -173,8 +174,8 @@ public class OrderController {
         public Long getOrderId() { return orderId; }
         public void setOrderId(Long orderId) { this.orderId = orderId; }
 
-        public Double getTotal() { return total; }
-        public void setTotal(Double total) { this.total = total; }
+        public BigDecimal getTotal() { return total; }
+        public void setTotal(BigDecimal total) { this.total = total; }
     }
 
     public static class ErrorResponse {

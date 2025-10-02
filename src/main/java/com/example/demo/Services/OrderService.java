@@ -15,6 +15,7 @@ import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 import java.util.ArrayList;
+import java.math.BigDecimal;
 
 @Service
 @Transactional
@@ -162,7 +163,7 @@ public class OrderService {
         return orderRepository.save(order);
     }
 
-    public Double calculateOrderTotal(Long orderId) {
+    public BigDecimal calculateOrderTotal(Long orderId) {
         Long validatedId = securityUtil.validateId(orderId);
 
         Order order = orderRepository.findById(validatedId)
@@ -170,11 +171,11 @@ public class OrderService {
 
         List<Product> products = order.getProducts();
         if (products == null || products.isEmpty()) {
-            return 0.0;
+            return BigDecimal.ZERO;
         }
 
         return products.stream()
-                .mapToDouble(product -> product.getPrice() != null ? product.getPrice() : 0.0)
-                .sum();
+                .map(product -> product.getPrice() != null ? product.getPrice() : BigDecimal.ZERO)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }

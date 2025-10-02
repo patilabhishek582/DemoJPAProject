@@ -3,6 +3,8 @@ package com.example.demo.util;
 import org.apache.commons.text.StringEscapeUtils;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.regex.Pattern;
 
 /**
@@ -151,21 +153,22 @@ public class SecurityUtil {
     /**
      * Validates price values
      */
-    public Double validatePrice(Double price) {
+    public BigDecimal validatePrice(BigDecimal price) {
         if (price == null) {
             throw new IllegalArgumentException("Price cannot be null");
         }
 
-        if (price < 0) {
+        if (price.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Price cannot be negative");
         }
 
-        if (price > 999999.99) {
+        BigDecimal maxPrice = new BigDecimal("999999.99");
+        if (price.compareTo(maxPrice) > 0) {
             throw new IllegalArgumentException("Price cannot exceed $999,999.99");
         }
 
         // Round to 2 decimal places
-        return Math.round(price * 100.0) / 100.0;
+        return price.setScale(2, RoundingMode.HALF_UP);
     }
 
     /**

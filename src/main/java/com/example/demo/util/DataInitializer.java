@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 
 @Component
@@ -54,19 +55,19 @@ public class DataInitializer implements CommandLineRunner {
         // Create sample products
         Product product1 = new Product();
         product1.setName("Laptop");
-        product1.setPrice(999.99);
+        product1.setPrice(new BigDecimal("999.99"));
 
         Product product2 = new Product();
         product2.setName("Mouse");
-        product2.setPrice(29.99);
+        product2.setPrice(new BigDecimal("29.99"));
 
         Product product3 = new Product();
         product3.setName("Keyboard");
-        product3.setPrice(79.99);
+        product3.setPrice(new BigDecimal("79.99"));
 
         Product product4 = new Product();
         product4.setName("Monitor");
-        product4.setPrice(299.99);
+        product4.setPrice(new BigDecimal("299.99"));
 
         productRepository.save(product1);
         productRepository.save(product2);
@@ -98,4 +99,3 @@ public class DataInitializer implements CommandLineRunner {
         System.out.println("Orders created: " + orderService.getAllOrders().size());
     }
 }
-
